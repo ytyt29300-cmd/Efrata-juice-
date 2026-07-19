@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efrata Juice — Fresh • Natural • Healthy</title>
+<meta name="description" content="Efrata Juice serves fresh, natural juices, smoothies and milkshakes made daily from real fruit. Visit us or order today.">
+<meta name="theme-color" content="#2D5A3D">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   EFRATA JUICE — Stylesheet
+   Design tokens:
+   Colors  — Blood-orange #FF6B35, Mango gold #FFC947, Deep leaf #2D5A3D,
+             Pulp cream #FFF8EE, Lime accent #7FB069, Near-black green #14231A
+   Type    — Display: 'Fraunces' (juicy high-contrast serif)
+             Body/UI: 'Plus Jakarta Sans'
+   ========================================================================== */
+
+:root{
+  /* ---- Brand palette ---- */
+  --orange: #FF6B35;
+  --orange-deep: #E8501C;
+  --gold: #FFC947;
+  --leaf: #2D5A3D;
+  --leaf-deep: #1F4029;
+  --lime: #7FB069;
+  --cream: #FFF8EE;
+
+  /* ---- Light theme (default) ---- */
+  --bg-1: #FFF8EE;
+  --bg-2: #FFEACD;
+  --bg-3: #FFD9C2;
+  --text-1: #1F2A20;
+  --text-2: #4A5A4C;
+  --text-muted: #7A8A7C;
+  --surface: rgba(255,255,255,0.55);
+  --surface-strong: rgba(255,255,255,0.75);
+  --surface-border: rgba(255,255,255,0.6);
+  --nav-bg: rgba(255,248,238,0.55);
+  --nav-bg-solid: rgba(255,248,238,0.92);
+  --shadow-soft: 0 10px 40px rgba(45,90,61,0.12);
+  --shadow-strong: 0 20px 60px rgba(45,90,61,0.22);
+  --input-bg: rgba(255,255,255,0.7);
+
+  /* ---- shared ---- */
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="dark"]{
+  --bg-1: #102014;
+  --bg-2: #16281A;
+  --bg-3: #1C3322;
+  --text-1: #F3F6EE;
+  --text-2: #C6D3C6;
+  --text-muted: #8DA18F;
+  --surface: rgba(20,35,24,0.55);
+  --surface-strong: rgba(24,42,29,0.75);
+  --surface-border: rgba(255,255,255,0.08);
+  --nav-bg: rgba(16,32,20,0.5);
+  --nav-bg-solid: rgba(14,26,17,0.88);
+  --shadow-soft: 0 10px 40px rgba(0,0,0,0.35);
+  --shadow-strong: 0 20px 60px rgba(0,0,0,0.5);
+  --input-bg: rgba(255,255,255,0.06);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-1);
+  background: var(--bg-1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background .5s var(--ease), color .5s var(--ease);
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+button{ font-family: inherit; cursor: pointer; }
+ul{ list-style: none; margin: 0; padding: 0; }
+h1,h2,h3,p{ margin: 0; }
+
+:focus-visible{
+  outline: 2.5px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   ANIMATED GRADIENT BACKGROUND
+   ========================================================================== */
+.bg-gradient{
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 20%, var(--bg-3) 0%, transparent 45%),
+    radial-gradient(circle at 85% 10%, var(--gold) 0%, transparent 35%),
+    radial-gradient(circle at 75% 80%, var(--lime) 0%, transparent 40%),
+    radial-gradient(circle at 20% 90%, var(--orange) 0%, transparent 35%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+  opacity: .55;
+  animation: gradientShift 22s ease-in-out infinite;
+  transition: opacity .5s var(--ease);
+}
+[data-theme="dark"] .bg-gradient{ opacity: .35; }
+
+@keyframes gradientShift{
+  0%{ background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 0; }
+  50%{ background-position: 100% 50%, 50% 100%, 0% 0%, 100% 0%, 0 0; }
+  100%{ background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 0; }
+}
+
+.bg-noise{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   LOADING SCREEN
+   ========================================================================== */
+.loader{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--leaf-deep), var(--leaf));
+  transition: opacity .7s var(--ease), visibility .7s var(--ease);
+}
+.loader.hidden{
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-inner{ text-align: center; }
+.loader-glass{
+  position: relative;
+  width: 60px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border: 3px solid var(--cream);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+}
+.loader-liquid{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 10%;
+  background: linear-gradient(180deg, var(--gold), var(--orange));
+  animation: fillGlass 1.8s ease-in-out infinite;
+  border-radius: 0 0 10px 10px;
+}
+@keyframes fillGlass{
+  0%{ height: 8%; }
+  50%{ height: 85%; }
+  100%{ height: 8%; }
+}
+.loader-bubble{
+  position: absolute;
+  bottom: 0;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  animation: bubbleUp 1.8s ease-in infinite;
+}
+.b1{ left: 18px; animation-delay: 0s; }
+.b2{ left: 30px; animation-delay: .4s; }
+.b3{ left: 42px; animation-delay: .8s; }
+@keyframes bubbleUp{
+  0%{ transform: translateY(0); opacity: 0; }
+  20%{ opacity: 1; }
+  100%{ transform: translateY(-70px); opacity: 0; }
+}
+.loader-text{
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: .5px;
+}
+.loader-sub{
+  font-size: .85rem;
+  color: rgba(255,248,238,0.7);
+  margin-top: 6px;
+  letter-spacing: .3px;
+}
+
+/* ==========================================================================
+   SCROLL PROGRESS BAR
+   ========================================================================== */
+.scroll-progress{
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--orange), var(--gold), var(--lime));
+  z-index: 1001;
+  transition: width .1s linear;
+}
+
+/* ==========================================================================
+   TOASTS
+   ========================================================================== */
+.toast-container{
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-strong);
+  color: var(--text-1);
+  font-weight: 600;
+  font-size: .92rem;
+  transform: translateX(120%);
+  opacity: 0;
+  animation: toastIn .5s var(--ease) forwards, toastOut .5s var(--ease) forwards 2.6s;
+}
+.toast-icon{
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  flex-shrink: 0;
+}
+@keyframes toastIn{ to{ transform: translateX(0); opacity: 1; } }
+@keyframes toastOut{ to{ transform: translateX(120%); opacity: 0; } }
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+.navbar{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 0;
+  background: transparent;
+  transition: background .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease);
+}
+.navbar.scrolled{
+  padding: 10px 0;
+  background: var(--nav-bg-solid);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+  border-bottom: 1px solid var(--surface-border);
+}
+.nav-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.nav-logo{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-1);
+}
+.nav-logo-icon{ font-size: 1.5rem; }
+.nav-logo-accent{ color: var(--orange); }
+
+.nav-links{
+  display: flex;
+  gap: 6px;
+}
+.nav-link{
+  position: relative;
+  padding: 8px 16px;
+  font-size: .93rem;
+  font-weight: 600;
+  color: var(--text-2);
+  border-radius: 999px;
+  transition: color .3s, background .3s;
+}
+.nav-link:hover{ color: var(--orange-deep); }
+.nav-link.active{
+  color: var(--leaf);
+  background: var(--surface-strong);
+}
+[data-theme="dark"] .nav-link.active{ color: var(--gold); }
+
+.nav-actions{ display: flex; align-items: center; gap: 10px; }
+
+.theme-toggle{
+  position: relative;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .3s var(--ease), background .3s;
+}
+.theme-toggle:hover{ transform: scale(1.08) rotate(10deg); }
+.theme-icon{ position: absolute; font-size: 1.15rem; transition: opacity .3s, transform .4s; }
+.theme-icon.sun{ opacity: 1; transform: rotate(0); }
+.theme-icon.moon{ opacity: 0; transform: rotate(-90deg); }
+[data-theme="dark"] .theme-icon.sun{ opacity: 0; transform: rotate(90deg); }
+[data-theme="dark"] .theme-icon.moon{ opacity: 1; transform: rotate(0); }
+
+.nav-burger{
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  align-items: center;
+  justify-content: center;
+}
+.nav-burger span{
+  width: 20px; height: 2px;
+  background: var(--text-1);
+  border-radius: 2px;
+  transition: transform .35s var(--ease), opacity .3s;
+}
+.nav-burger.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2){ opacity: 0; }
+.nav-burger.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-nav{
+  position: fixed;
+  top: 0; right: 0;
+  width: min(78vw, 320px);
+  height: 100vh;
+  background: var(--nav-bg-solid);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid var(--surface-border);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 110px 32px 40px;
+  transform: translateX(100%);
+  transition: transform .5s var(--ease);
+}
+.mobile-nav.open{ transform: translateX(0); }
+.mobile-nav-link{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding: 12px 0;
+  color: var(--text-1);
+  border-bottom: 1px solid var(--surface-border);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), color .3s;
+}
+.mobile-nav.open .mobile-nav-link{ opacity: 1; transform: translateX(0); }
+.mobile-nav.open .mobile-nav-link:nth-child(1){ transition-delay: .08s; }
+.mobile-nav.open .mobile-nav-link:nth-child(2){ transition-delay: .13s; }
+.mobile-nav.open .mobile-nav-link:nth-child(3){ transition-delay: .18s; }
+.mobile-nav.open .mobile-nav-link:nth-child(4){ transition-delay: .23s; }
+.mobile-nav.open .mobile-nav-link:nth-child(5){ transition-delay: .28s; }
+.mobile-nav.open .mobile-nav-link:nth-child(6){ transition-delay: .33s; }
+.mobile-nav-link:hover{ color: var(--orange); }
+
+@media (max-width: 880px){
+  .nav-links{ display: none; }
+  .nav-burger{ display: flex; }
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn{
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .96rem;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s;
+}
+.btn:active{ transform: scale(.96); }
+.btn-primary{
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(255,107,53,0.38);
+}
+.btn-primary:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(255,107,53,0.48);
+}
+.btn-ghost{
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--surface-border);
+  color: var(--text-1);
+}
+.btn-ghost:hover{
+  transform: translateY(-3px) scale(1.02);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+}
+.btn-block{ width: 100%; }
+
+/* Ripple effect */
+.ripple{ position: relative; overflow: hidden; }
+.ripple-circle{
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: rippleAnim .6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim{ to{ transform: scale(2.6); opacity: 0; } }
+
+/* ==========================================================================
+   SECTION SHARED
+   ========================================================================== */
+.section{ padding: 110px 0; position: relative; }
+.eyebrow{
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--orange-deep);
+  background: var(--surface);
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  margin-bottom: 18px;
+}
+.section-title{
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+.section-desc{
+  max-width: 620px;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 50px;
+}
+
+/* Wave dividers */
+.wave-divider{ line-height: 0; margin-top: -1px; }
+.wave-divider svg{ width: 100%; height: 70px; display: block; }
+.wave-divider svg path{ fill: var(--bg-2); }
+.wave-divider.flip{ transform: scaleY(-1); }
+[data-theme="dark"] .wave-divider svg path{ fill: var(--bg-2); }
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px 80px;
+  overflow: hidden;
+  text-align: center;
+}
+.hero-halo{
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 700px; height: 700px;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(255,201,71,0.35), transparent 65%);
+  filter: blur(10px);
+  animation: haloSpin 30s linear infinite;
+  z-index: 0;
+}
+@keyframes haloSpin{ to{ transform: translate(-50%,-50%) rotate(360deg); } }
+
+.floaters{ position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.floater{
+  position: absolute;
+  font-size: 2.6rem;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+  animation: floatY 7s ease-in-out infinite;
+  opacity: .9;
+}
+.f1{ top: 12%; left: 8%; font-size: 2.2rem; animation-duration: 6s; }
+.f2{ top: 22%; right: 10%; font-size: 2.8rem; animation-duration: 8s; animation-delay: .5s; }
+.f3{ top: 65%; left: 6%; font-size: 3rem; animation-duration: 7.5s; animation-delay: 1s; }
+.f4{ top: 70%; right: 8%; font-size: 2.6rem; animation-duration: 6.5s; animation-delay: 1.5s; }
+.f5{ top: 40%; left: 2%; font-size: 2rem; animation-duration: 9s; animation-delay: .3s; }
+.f6{ top: 8%; right: 25%; font-size: 2.3rem; animation-duration: 7s; animation-delay: 2s; }
+.f7{ top: 85%; left: 20%; font-size: 2.1rem; animation-duration: 8.5s; animation-delay: .8s; }
+.f8{ top: 30%; right: 3%; font-size: 2.4rem; animation-duration: 6.8s; animation-delay: 1.2s; }
+@keyframes floatY{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-28px) rotate(8deg); }
+}
+
+.hero-inner{ position: relative; z-index: 1; max-width: 800px; }
+.hero-eyebrow{
+  display: inline-block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--leaf);
+  background: var(--surface-strong);
+  backdrop-filter: blur(14px);
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  margin-bottom: 26px;
+}
+[data-theme="dark"] .hero-eyebrow{ color: var(--gold); }
+
+.hero-title{
+  font-family: var(--font-display);
+  line-height: .95;
+  margin-bottom: 18px;
+}
+.hero-title-main{
+  display: block;
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 900;
+  background: linear-gradient(120deg, var(--orange-deep), var(--orange), var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+.hero-title-script{
+  display: block;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--leaf);
+  margin-top: -6px;
+}
+[data-theme="dark"] .hero-title-script{ color: var(--lime); }
+@keyframes shine{ to{ background-position: 200% center; } }
+
+.hero-subtitle{
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 14px;
+  letter-spacing: .5px;
+}
+.hero-subtitle .dot{ color: var(--orange); margin: 0 4px; }
+.hero-desc{
+  color: var(--text-2);
+  font-size: 1.05rem;
+  max-width: 480px;
+  margin: 0 auto 38px;
+  line-height: 1.7;
+}
+.hero-actions{
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+.hero-actions .btn svg{ transition: transform .3s var(--ease); }
+.hero-actions .btn:hover svg{ transform: translateX(3px); }
+
+/* Hero glass illustration */
+.hero-image{
+  position: relative;
+  width: 140px;
+  height: 200px;
+  margin: 0 auto;
+}
+.hero-glass{
+  position: relative;
+  width: 100%; height: 100%;
+  border: 4px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border-radius: 16px 16px 40px 40px;
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  animation: heroBob 5s ease-in-out infinite;
+}
+@keyframes heroBob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-14px); } }
+.hero-glass-liquid{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 65%;
+  background: linear-gradient(180deg, var(--gold), var(--orange) 60%, var(--orange-deep));
+  border-radius: 0 0 36px 36px;
+  animation: liquidWobble 4s ease-in-out infinite;
+}
+@keyframes liquidWobble{ 0%,100%{ height: 62%; } 50%{ height: 70%; } }
+.hero-glass-shine{
+  position: absolute;
+  top: 10%; left: 12%;
+  width: 14px; height: 60%;
+  background: rgba(255,255,255,0.5);
+  border-radius: 10px;
+  filter: blur(1px);
+}
+.hero-straw{
+  position: absolute;
+  top: -30px; right: 30%;
+  width: 8px; height: 90px;
+  background: linear-gradient(180deg, var(--orange), var(--gold));
+  border-radius: 4px;
+  transform: rotate(12deg);
+}
+.hero-glow{
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 220px; height: 220px;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle, rgba(255,201,71,0.5), transparent 70%);
+  z-index: -1;
+  filter: blur(20px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse{ 0%,100%{ opacity: .6; } 50%{ opacity: 1; } }
+
+.scroll-hint{
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.scroll-hint-mouse{
+  display: block;
+  width: 26px; height: 42px;
+  border: 2px solid var(--text-2);
+  border-radius: 14px;
+  position: relative;
+}
+.scroll-hint-mouse span{
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 8px;
+  border-radius: 2px;
+  background: var(--orange);
+  animation: scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{
+  0%{ opacity: 1; top: 6px; }
+  70%{ opacity: 0; top: 22px; }
+  100%{ opacity: 0; top: 6px; }
+}
+
+/* ==========================================================================
+   GLASS CARD (shared)
+   ========================================================================== */
+.glass{
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   MENU
+   ========================================================================== */
+.menu-section{ background: var(--bg-2); }
+.menu-tabs{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 46px;
+  flex-wrap: wrap;
+}
+.menu-tab{
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: .92rem;
+  transition: all .35s var(--ease);
+}
+.menu-tab:hover{ transform: translateY(-2px); }
+.menu-tab.active{
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(255,107,53,0.35);
+  border-color: transparent;
+}
+
+.menu-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 26px;
+}
+.menu-card{
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+  display: none;
+}
+.menu-card.show{ display: block; animation: cardIn .55s var(--ease) backwards; }
+@keyframes cardIn{
+  from{ opacity: 0; transform: translateY(24px) scale(.97); }
+  to{ opacity: 1; transform: translateY(0) scale(1); }
+}
+.menu-card:hover{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-strong);
+}
+.menu-card-img{
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.menu-card-photo{ height: 190px; }
+.menu-card-img span{ transition: transform .5s var(--ease); filter: drop-shadow(0 10px 16px rgba(0,0,0,0.18)); }
+.menu-card:hover .menu-card-img span{ transform: scale(1.15) rotate(-6deg); }
+
+.placeholder-orange{ background: linear-gradient(135deg,#FFD9A0,#FF6B35); }
+.placeholder-mango{ background: linear-gradient(135deg,#FFE9A8,#FFA500); }
+.placeholder-strawberry{ background: linear-gradient(135deg,#FFC1D6,#E8385A); }
+.placeholder-pineapple{ background: linear-gradient(135deg,#FFF3A0,#E8C400); }
+.placeholder-apple{ background: linear-gradient(135deg,#D9F0B0,#7FB069); }
+.placeholder-banana{ background: linear-gradient(135deg,#FFF6C4,#FFC947); }
+.placeholder-avocado{ background: linear-gradient(135deg,#CDE8B0,#4E7A3D); }
+.placeholder-mixed{ background: linear-gradient(135deg,#E0C4FF,#9B5DE5); }
+.placeholder-choco{ background: linear-gradient(135deg,#D7B899,#6B4226); }
+.placeholder-vanilla{ background: linear-gradient(135deg,#FFF9E8,#F0DDB0); }
+.placeholder-sandwich{ background: linear-gradient(135deg,#F5D9A8,#C98A3D); }
+.placeholder-wrap{ background: linear-gradient(135deg,#D4E8B8,#8CB84A); }
+.placeholder-salad{ background: linear-gradient(135deg,#C6E8C0,#5EA85E); }
+.placeholder-croissant{ background: linear-gradient(135deg,#FFE8B8,#E8A93D); }
+.placeholder-toast{ background: linear-gradient(135deg,#E8D4B0,#B8834A); }
+.placeholder-fruitbowl{ background: linear-gradient(135deg,#FFB8C4,#FF6B6B); }
+
+/* Real food photography cards */
+.menu-card-photo{
+  background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+}
+.menu-card-photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s var(--ease), filter .6s var(--ease);
+  filter: saturate(1.05) contrast(1.02);
+}
+.menu-card:hover .menu-card-photo img{
+  transform: scale(1.12);
+  filter: saturate(1.15) contrast(1.05);
+}
+/* Soft gradient at the bottom of the photo so badges/text areas stay legible */
+.menu-card-photo::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.28) 100%);
+  pointer-events: none;
+}
+
+.badge-popular{
+  position: absolute;
+  top: 12px; left: 12px;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  z-index: 3;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.menu-card-body{ padding: 22px 24px 26px; }
+.menu-card-top{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.menu-card-top h3{
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.price{
+  font-weight: 800;
+  color: var(--orange-deep);
+  font-size: .95rem;
+  white-space: nowrap;
+}
+.menu-card-body p{
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+.about-grid{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 60px;
+  align-items: center;
+}
+.about-text p{
+  color: var(--text-2);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-size: 1.02rem;
+}
+.counters{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+.counter-item{
+  padding: 20px 14px;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.counter-num{
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--orange-deep);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.counter-label{
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.about-visual{
+  position: relative;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-blob{
+  position: absolute;
+  width: 300px; height: 300px;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  border-radius: 62% 38% 55% 45% / 45% 55% 45% 55%;
+  animation: blobMorph 10s ease-in-out infinite;
+  opacity: .85;
+  filter: blur(2px);
+}
+@keyframes blobMorph{
+  0%,100%{ border-radius: 62% 38% 55% 45% / 45% 55% 45% 55%; }
+  50%{ border-radius: 45% 55% 40% 60% / 60% 40% 60% 40%; }
+}
+.about-fruit-ring{
+  position: absolute;
+  inset: 0;
+  animation: ringSpin 22s linear infinite;
+}
+.about-fruit-ring span{
+  position: absolute;
+  font-size: 2.4rem;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.2));
+}
+.about-fruit-ring span:nth-child(1){ top: 0; left: 50%; transform: translateX(-50%); }
+.about-fruit-ring span:nth-child(2){ top: 22%; right: 0; }
+.about-fruit-ring span:nth-child(3){ bottom: 22%; right: 4%; }
+.about-fruit-ring span:nth-child(4){ bottom: 0; left: 50%; transform: translateX(-50%); }
+.about-fruit-ring span:nth-child(5){ bottom: 22%; left: 4%; }
+.about-fruit-ring span:nth-child(6){ top: 22%; left: 0; }
+@keyframes ringSpin{ to{ transform: rotate(360deg); } }
+.about-fruit-ring span{ animation: counterSpin 22s linear infinite; }
+@keyframes counterSpin{ to{ transform: rotate(-360deg); } }
+.about-glass-center{
+  position: relative;
+  z-index: 2;
+  font-size: 4rem;
+  filter: drop-shadow(0 14px 20px rgba(0,0,0,0.25));
+  animation: heroBob 4s ease-in-out infinite;
+}
+
+@media (max-width: 880px){
+  .about-grid{ grid-template-columns: 1fr; }
+  .about-visual{ height: 280px; order: -1; }
+  .about-blob{ width: 220px; height: 220px; }
+}
+
+/* ==========================================================================
+   GALLERY
+   ========================================================================== */
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.gallery-item{
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.gallery-item span{ transition: transform .6s var(--ease); filter: drop-shadow(0 8px 14px rgba(0,0,0,0.2)); }
+.gallery-item:hover{ transform: scale(1.06) rotate(-1deg); box-shadow: var(--shadow-strong); z-index: 2; }
+.gallery-item:hover span{ transform: scale(1.25) rotate(8deg); }
+.gallery-caption{
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 14px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.55), transparent);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform .4s var(--ease);
+}
+.gallery-item:hover .gallery-caption{ transform: translateY(0); }
+
+@media (max-width: 880px){
+  .gallery-grid{ grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px){
+  .gallery-grid{ grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-item{ font-size: 2.6rem; }
+}
+
+/* ==========================================================================
+   REVIEWS
+   ========================================================================== */
+.reviews-section{ background: var(--bg-2); }
+.reviews-carousel{
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 50px 40px;
+}
+.reviews-track{
+  display: flex;
+  transition: transform .7s var(--ease);
+}
+.review-card{
+  min-width: 100%;
+  text-align: center;
+  padding: 0 20px;
+}
+.stars{
+  color: var(--gold);
+  font-size: 1.3rem;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 10px rgba(255,201,71,0.5);
+}
+.review-card p{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--text-1);
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto 24px;
+}
+.review-author{
+  font-weight: 700;
+  color: var(--orange-deep);
+  font-size: .92rem;
+}
+.reviews-dots{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+.reviews-dots .dot-btn{
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--surface-border);
+  border: none;
+  transition: all .35s var(--ease);
+}
+.reviews-dots .dot-btn.active{
+  width: 26px;
+  border-radius: 6px;
+  background: var(--orange);
+}
+
+/* ==========================================================================
+   LOCATION
+   ========================================================================== */
+.location-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.location-card{
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-soft);
+  padding: 34px 28px;
+  text-align: center;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.location-card:hover{ transform: translateY(-8px); box-shadow: var(--shadow-strong); }
+.location-card-icon{
+  width: 64px; height: 64px;
+  margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  box-shadow: 0 10px 24px rgba(255,107,53,0.35);
+}
+.location-card h3{
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: var(--text-1);
+}
+.location-value{
+  color: var(--text-2);
+  font-size: .98rem;
+  margin-bottom: 22px;
+  line-height: 1.5;
+  min-height: 44px;
+}
+.hours-list{ text-align: left; }
+.hours-list li{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--surface-border);
+  font-size: .9rem;
+  color: var(--text-2);
+}
+.hours-list li:last-child{ border-bottom: none; }
+.hours-list li span:first-child{ font-weight: 700; color: var(--text-1); }
+
+.map-wrap{
+  width: 100%;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--surface-border);
+}
+
+@media (max-width: 880px){
+  .location-grid{ grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.contact-form{
+  max-width: 640px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-soft);
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.form-row{ display: flex; flex-direction: column; gap: 8px; }
+.form-row label{
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.form-row input, .form-row textarea{
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--surface-border);
+  background: var(--input-bg);
+  color: var(--text-1);
+  font-family: inherit;
+  font-size: .95rem;
+  resize: vertical;
+  transition: border-color .3s, box-shadow .3s;
+}
+.form-row input::placeholder, .form-row textarea::placeholder{ color: var(--text-muted); }
+.form-row input:focus, .form-row textarea:focus{
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255,107,53,0.15);
+}
+.btn-submit{
+  margin-top: 6px;
+  align-self: flex-start;
+  position: relative;
+}
+.btn-submit-spinner{
+  display: none;
+  width: 16px; height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.btn-submit.loading .btn-submit-text{ opacity: 0; }
+.btn-submit.loading svg{ display: none; }
+.btn-submit.loading .btn-submit-spinner{ display: inline-block; position: absolute; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer{
+  background: linear-gradient(160deg, var(--leaf-deep), var(--leaf));
+  color: var(--cream);
+  padding: 60px 0 0;
+}
+.footer-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.footer-brand .nav-logo-text{ color: var(--cream); font-size: 1.5rem; }
+.footer-brand{ max-width: 320px; }
+.footer-brand p{
+  margin-top: 12px;
+  color: rgba(255,248,238,0.7);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.footer-social{ display: flex; gap: 12px; }
+.social-link{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cream);
+  transition: transform .35s var(--ease), background .35s;
+}
+.social-link:hover{
+  transform: translateY(-4px) scale(1.08);
+  background: var(--orange);
+}
+.footer-bottom{
+  text-align: center;
+  padding: 22px 0;
+  font-size: .82rem;
+  color: rgba(255,248,238,0.55);
+}
+
+/* ==========================================================================
+   SCROLL TO TOP
+   ========================================================================== */
+.scroll-top{
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
+}
+.scroll-top.visible{ opacity: 1; visibility: visible; transform: translateY(0); }
+.scroll-top:hover{ transform: translateY(-5px) scale(1.08); }
+
+/* ==========================================================================
+   SCROLL REVEAL
+   ========================================================================== */
+.reveal{
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in-view{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 600px){
+  .section{ padding: 80px 0; }
+  .hero{ padding-top: 120px; }
+  .hero-actions{ flex-direction: column; width: 100%; }
+  .hero-actions .btn{ width: 100%; }
+  .counters{ grid-template-columns: 1fr; gap: 12px; }
+  .contact-form{ padding: 28px 22px; }
+  .reviews-carousel{ padding: 36px 20px; }
+  .toast-container{ left: 16px; right: 16px; top: 80px; }
+  .toast{ width: 100%; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-glass">
+      <span class="loader-liquid"></span>
+      <span class="loader-bubble b1"></span>
+      <span class="loader-bubble b2"></span>
+      <span class="loader-bubble b3"></span>
+    </div>
+    <p class="loader-text">Efrata Juice</p>
+    <p class="loader-sub">squeezing something fresh…</p>
+  </div>
+</div>
+
+<!-- ============ SCROLL PROGRESS BAR ============ -->
+<div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"></div>
+
+<!-- ============ ANIMATED BACKGROUND ============ -->
+<div class="bg-gradient" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-icon">🍊</span>
+      <span class="nav-logo-text">Efrata<span class="nav-logo-accent">Juice</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" data-nav>Home</a>
+      <a href="#menu" class="nav-link" data-nav>Menu</a>
+      <a href="#about" class="nav-link" data-nav>About</a>
+      <a href="#gallery" class="nav-link" data-nav>Gallery</a>
+      <a href="#location" class="nav-link" data-nav>Location</a>
+      <a href="#contact" class="nav-link" data-nav>Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon">🌙</span>
+      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE NAV OVERLAY ============ -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" class="mobile-nav-link" data-nav>Home</a>
+  <a href="#menu" class="mobile-nav-link" data-nav>Menu</a>
+  <a href="#about" class="mobile-nav-link" data-nav>About</a>
+  <a href="#gallery" class="mobile-nav-link" data-nav>Gallery</a>
+  <a href="#location" class="mobile-nav-link" data-nav>Location</a>
+  <a href="#contact" class="mobile-nav-link" data-nav>Contact</a>
+</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="hero">
+    <div class="hero-halo" aria-hidden="true"></div>
+
+    <!-- Floating fruit decorations -->
+    <div class="floaters" aria-hidden="true">
+      <span class="floater f1">🍊</span>
+      <span class="floater f2">🍓</span>
+      <span class="floater f3">🥭</span>
+      <span class="floater f4">🍍</span>
+      <span class="floater f5">🍋</span>
+      <span class="floater f6">🥑</span>
+      <span class="floater f7">🍇</span>
+      <span class="floater f8">🍌</span>
+    </div>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal">Cold-pressed daily, right here in Addis</p>
+      <h1 class="hero-title reveal">
+        <span class="hero-title-main">Efrata</span>
+        <span class="hero-title-script">Juice</span>
+      </h1>
+      <p class="hero-subtitle reveal">Fresh <span class="dot">•</span> Natural <span class="dot">•</span> Healthy</p>
+      <p class="hero-desc reveal">No shortcuts, no concentrates — just real fruit, pressed the same day it's poured into your cup.</p>
+
+      <div class="hero-actions reveal">
+        <a href="#menu" class="btn btn-primary ripple">
+          <span>View Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#location" class="btn btn-ghost ripple">
+          <span>Find Us</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.1-7-11a7 7 0 1114 0c0 4.9-7 11-7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-image reveal" aria-hidden="true">
+        <div class="hero-glass">
+          <div class="hero-glass-liquid"></div>
+          <div class="hero-glass-shine"></div>
+          <span class="hero-straw"></span>
+        </div>
+        <div class="hero-glow"></div>
+      </div>
+    </div>
+
+    <a href="#menu" class="scroll-hint" aria-label="Scroll to menu">
+      <span class="scroll-hint-mouse"><span></span></span>
+    </a>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C240,100 480,0 720,30 C960,60 1200,100 1440,40 L1440,100 L0,100 Z"></path></svg>
+  </div>
+
+  <!-- ============ MENU ============ -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <p class="eyebrow reveal">What we pour</p>
+      <h2 class="section-title reveal">The Menu</h2>
+      <p class="section-desc reveal">Every drink starts as whole fruit. We wash, cut and press it fresh through the day — nothing pre-made, nothing sitting around.</p>
+
+      <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab active" data-category="juice" role="tab" aria-selected="true">Fresh Juice</button>
+        <button class="menu-tab" data-category="smoothie" role="tab" aria-selected="false">Smoothies</button>
+        <button class="menu-tab" data-category="milkshake" role="tab" aria-selected="false">Milkshakes</button>
+        <button class="menu-tab" data-category="food" role="tab" aria-selected="false">Food</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Fresh Juice -->
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-orange"><span>🍊</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Orange Juice</h3><span class="price">120 ETB</span></div>
+            <p>Hand-squeezed sweet oranges, zero added sugar, pure sunshine in a glass.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-mango"><span>🥭</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Mango Juice</h3><span class="price">140 ETB</span></div>
+            <p>Ripe, golden mangoes blended smooth and thick — tropical in every sip.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-strawberry"><span>🍓</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Strawberry Juice</h3><span class="price">140 ETB</span></div>
+            <p>Bright, berry-sweet and lightly tart, pressed fresh every morning.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-pineapple"><span>🍍</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Pineapple Juice</h3><span class="price">130 ETB</span></div>
+            <p>Juicy, tangy pineapple with a naturally sweet finish.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-apple"><span>🍎</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Apple Juice</h3><span class="price">110 ETB</span></div>
+            <p>Crisp, cold-pressed apples — clean, light, refreshing.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-banana"><span>🍌</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Banana Juice</h3><span class="price">110 ETB</span></div>
+            <p>Creamy, naturally sweet, blended with a splash of chilled milk.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-avocado"><span>🥑</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Avocado Juice</h3><span class="price">150 ETB</span></div>
+            <p>Rich and velvety, our most-loved local classic.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="juice">
+          <div class="menu-card-img placeholder-mixed"><span>🍇</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Mixed Fruit Juice</h3><span class="price">150 ETB</span></div>
+            <p>Our seasonal blend — whatever's ripest, layered into one glass.</p>
+          </div>
+        </article>
+
+        <!-- Smoothies -->
+        <article class="menu-card reveal" data-category="smoothie">
+          <div class="menu-card-img placeholder-mango"><span>🥭</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Mango Smoothie</h3><span class="price">160 ETB</span></div>
+            <p>Thick-blended mango with yogurt and a touch of honey.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="smoothie">
+          <div class="menu-card-img placeholder-strawberry"><span>🍓</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Strawberry Smoothie</h3><span class="price">160 ETB</span></div>
+            <p>Creamy strawberries and yogurt, chilled and whipped to perfection.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="smoothie">
+          <div class="menu-card-img placeholder-banana"><span>🍌</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Banana Smoothie</h3><span class="price">150 ETB</span></div>
+            <p>Silky banana blend, lightly sweet with a hint of cinnamon.</p>
+          </div>
+        </article>
+
+        <!-- Milkshakes -->
+        <article class="menu-card reveal" data-category="milkshake">
+          <div class="menu-card-img placeholder-choco"><span>🍫</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Chocolate Milkshake</h3><span class="price">170 ETB</span></div>
+            <p>Rich cocoa blended thick and cold, topped with a drizzle.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="milkshake">
+          <div class="menu-card-img placeholder-vanilla"><span>🍦</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Vanilla Milkshake</h3><span class="price">160 ETB</span></div>
+            <p>Classic, smooth and creamy — a timeless favorite.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="milkshake">
+          <div class="menu-card-img placeholder-strawberry"><span>🍓</span></div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Strawberry Milkshake</h3><span class="price">170 ETB</span></div>
+            <p>Fresh strawberries whipped into a thick, pink, dreamy shake.</p>
+          </div>
+        </article>
+
+        <!-- Food -->
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <span class="badge-popular">🔥 Popular</span>
+            <img src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=600&q=80" alt="Grilled chicken sandwich with lettuce and tomato on toasted bread" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Grilled Chicken Sandwich</h3><span class="price">220 ETB</span></div>
+            <p>Grilled chicken breast, lettuce, tomato and house sauce on toasted bread.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" alt="Fresh veggie wrap with greens and avocado" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Veggie Wrap</h3><span class="price">180 ETB</span></div>
+            <p>Fresh greens, avocado, feta and roasted veggies wrapped in a soft tortilla.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Fresh garden salad bowl with mixed greens and cherry tomatoes" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Garden Salad Bowl</h3><span class="price">190 ETB</span></div>
+            <p>Crisp mixed greens, cucumber, cherry tomato and a light citrus dressing.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Golden flaky butter croissant" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Butter Croissant</h3><span class="price">90 ETB</span></div>
+            <p>Flaky, golden and baked fresh every morning — perfect with any juice.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=600&q=80" alt="Avocado toast on sourdough bread with chili flakes" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Avocado Toast</h3><span class="price">160 ETB</span></div>
+            <p>Smashed avocado on sourdough with chili flakes and a squeeze of lemon.</p>
+          </div>
+        </article>
+        <article class="menu-card reveal" data-category="food">
+          <div class="menu-card-img menu-card-photo">
+            <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=600&q=80" alt="Colorful fresh fruit bowl with seasonal fruit" loading="lazy">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top"><h3>Fresh Fruit Bowl</h3><span class="price">140 ETB</span></div>
+            <p>A colorful mix of seasonal fruit, cut fresh daily.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider flip" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C240,100 480,0 720,30 C960,60 1200,100 1440,40 L1440,100 L0,100 Z"></path></svg>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section about-section">
+    <div class="container about-grid">
+      <div class="about-text">
+        <p class="eyebrow reveal">Our story</p>
+        <h2 class="section-title reveal">Real fruit. Real fast. Every single day.</h2>
+        <p class="reveal">Efrata Juice was born from one simple idea: your drink should taste like the fruit it came from. Every morning we hand-select the ripest oranges, mangoes and berries from local markets, and press them fresh — never bottled ahead, never sitting on a shelf.</p>
+        <p class="reveal">No syrups. No concentrates. No shortcuts. Just fruit, ice, and a little love, served the moment you order.</p>
+
+        <div class="counters">
+          <div class="counter-item reveal">
+            <span class="counter-num" data-target="8500" data-suffix="+">0</span>
+            <span class="counter-label">Happy Customers</span>
+          </div>
+          <div class="counter-item reveal">
+            <span class="counter-num" data-target="25" data-suffix="+">0</span>
+            <span class="counter-label">Fresh Fruits Used</span>
+          </div>
+          <div class="counter-item reveal">
+            <span class="counter-num" data-target="42000" data-suffix="+">0</span>
+            <span class="counter-label">Drinks Served</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal" aria-hidden="true">
+        <div class="about-blob"></div>
+        <div class="about-fruit-ring">
+          <span>🍊</span><span>🍓</span><span>🥭</span><span>🍍</span><span>🥑</span><span>🍋</span>
+        </div>
+        <div class="about-glass-center">🥤</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+      <p class="eyebrow reveal">A peek inside</p>
+      <h2 class="section-title reveal">Gallery</h2>
+      <p class="section-desc reveal">Fresh cuts, cold glasses, happy sips.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal placeholder-orange" style="--i:1"><span>🍊</span><div class="gallery-caption">Fresh Oranges</div></div>
+        <div class="gallery-item reveal placeholder-mango" style="--i:2"><span>🥭</span><div class="gallery-caption">Mango Blend</div></div>
+        <div class="gallery-item reveal placeholder-strawberry" style="--i:3"><span>🍓</span><div class="gallery-caption">Strawberry Press</div></div>
+        <div class="gallery-item reveal placeholder-mixed" style="--i:4"><span>🍇</span><div class="gallery-caption">Mixed Fruit Bar</div></div>
+        <div class="gallery-item reveal placeholder-pineapple" style="--i:5"><span>🍍</span><div class="gallery-caption">Pineapple Slice</div></div>
+        <div class="gallery-item reveal placeholder-avocado" style="--i:6"><span>🥑</span><div class="gallery-caption">Avocado Cream</div></div>
+        <div class="gallery-item reveal placeholder-choco" style="--i:7"><span>🍫</span><div class="gallery-caption">Choco Shake</div></div>
+        <div class="gallery-item reveal placeholder-banana" style="--i:8"><span>🍌</span><div class="gallery-caption">Banana Smoothie</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C240,100 480,0 720,30 C960,60 1200,100 1440,40 L1440,100 L0,100 Z"></path></svg>
+  </div>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="section reviews-section">
+    <div class="container">
+      <p class="eyebrow reveal">Kind words</p>
+      <h2 class="section-title reveal">What people say</h2>
+
+      <div class="reviews-carousel reveal" id="reviewsCarousel">
+        <div class="reviews-track" id="reviewsTrack">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Honestly the freshest juice I've had in Addis. The avocado one is unreal — thick, cold, perfect."</p>
+            <div class="review-author">— Hana T.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"You can actually taste that it's real fruit, not syrup. My kids ask for the mango smoothie every weekend."</p>
+            <div class="review-author">— Samuel G.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Fast service, super clean place, and the strawberry milkshake is dangerously good."</p>
+            <div class="review-author">— Liya M.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"My daily stop before work. Consistent quality every single time — that's rare."</p>
+            <div class="review-author">— Dawit A.</div>
+          </article>
+        </div>
+        <div class="reviews-dots" id="reviewsDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION & PHONE ============ -->
+  <section id="location" class="section location-section">
+    <div class="container">
+      <p class="eyebrow reveal">Come say hi</p>
+      <h2 class="section-title reveal">Find Us</h2>
+
+      <div class="location-grid">
+        <div class="location-card reveal">
+          <div class="location-card-icon">📍</div>
+          <h3>Our Address</h3>
+          <p id="addressText" class="location-value">Bole Road, Near Edna Mall, Addis Ababa, Ethiopia</p>
+          <button class="btn btn-primary btn-block ripple" id="copyAddressBtn">
+            <span>Copy Address</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+
+        <div class="location-card reveal">
+          <div class="location-card-icon">📞</div>
+          <h3>Call or Message Us</h3>
+          <p id="phoneText" class="location-value">+251 91 934 9608</p>
+          <button class="btn btn-primary btn-block ripple" id="copyPhoneBtn">
+            <span>Copy Phone Number</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+
+        <div class="location-card hours-card reveal">
+          <div class="location-card-icon">🕒</div>
+          <h3>Business Hours</h3>
+          <ul class="hours-list">
+            <li><span>Monday – Friday</span><span>8:00 AM – 8:00 PM</span></li>
+            <li><span>Saturday</span><span>9:00 AM – 9:00 PM</span></li>
+            <li><span>Sunday</span><span>10:00 AM – 7:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="map-wrap reveal">
+        <iframe
+          title="Efrata Juice location on Google Maps"
+          src="https://www.google.com/maps?q=Bole%20Road%2C%20Addis%20Ababa%2C%20Ethiopia&output=embed"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h2 class="section-title reveal">Send Us a Message</h2>
+      <p class="section-desc reveal">Questions, catering, feedback — we read every message.</p>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" name="name" placeholder="Your full name" required autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="cf-phone">Phone</label>
+          <input type="tel" id="cf-phone" name="phone" placeholder="+251 9XX XXX XXX" required autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Tell us what's on your mind…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit ripple" id="submitBtn">
+          <span class="btn-submit-text">Send Message</span>
+          <span class="btn-submit-spinner" aria-hidden="true"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo-icon">🍊</span>
+      <span class="nav-logo-text">Efrata<span class="nav-logo-accent">Juice</span></span>
+      <p>Fresh, natural, honest drinks — made daily, served with care.</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.25-1.5 1.55-1.5H16.7V3.7C16.4 3.66 15.5 3.6 14.4 3.6c-2.3 0-3.9 1.4-3.9 4v2.3H8v3.1h2.5V21h3z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="Telegram" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5L2.7 10.9c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.9 5.7c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.1-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-13.8c.3-1.3-.5-1.9-1.8-1.1z"/></svg>
+      </a>
+      <a href="#" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6c-1.3 0-2.5-.4-3.5-1.1v6.6c0 3.1-2.5 5.2-5.3 5.2-3 0-5.3-2.4-5.3-5.3 0-3 2.6-5.4 5.7-5.2v2.7c-1.4-.2-2.9.9-2.9 2.5 0 1.5 1.2 2.6 2.6 2.6 1.6 0 2.8-1.3 2.8-2.9V3h2.4z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Efrata Juice. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+/* ==========================================================================
+   EFRATA JUICE — script.js
+   Well-commented, dependency-free vanilla JS.
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ------------------------------------------------------------------
+     1. LOADING SCREEN
+     Hides the loader once the page has fully loaded (with a small
+     minimum-display time so the animation doesn't just flash).
+  ------------------------------------------------------------------ */
+  const loader = document.getElementById('loader');
+  const MIN_LOAD_TIME = 900; // ms
+  const loadStart = Date.now();
+
+  function hideLoader(){
+    const elapsed = Date.now() - loadStart;
+    const wait = Math.max(MIN_LOAD_TIME - elapsed, 0);
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, wait);
+  }
+  window.addEventListener('load', hideLoader);
+  // Fallback in case 'load' fires oddly slowly on some devices
+  setTimeout(hideLoader, 3500);
+
+
+  /* ------------------------------------------------------------------
+     2. THEME TOGGLE (Dark / Light) — persisted in localStorage
+  ------------------------------------------------------------------ */
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const THEME_KEY = 'efrata-theme';
+
+  function applyTheme(theme){
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+  }
+
+  // Determine initial theme: saved preference > system preference > light
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem(THEME_KEY, next);
+  });
+
+
+  /* ------------------------------------------------------------------
+     3. STICKY NAVBAR — solid background on scroll
+  ------------------------------------------------------------------ */
+  const navbar = document.getElementById('navbar');
+  function updateNavbar(){
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+  updateNavbar();
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+
+
+  /* ------------------------------------------------------------------
+     4. MOBILE NAVIGATION (burger menu)
+  ------------------------------------------------------------------ */
+  const navBurger = document.getElementById('navBurger');
+  const mobileNav = document.getElementById('mobileNav');
+
+  function closeMobileNav(){
+    navBurger.classList.remove('open');
+    mobileNav.classList.remove('open');
+    navBurger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  function toggleMobileNav(){
+    const isOpen = mobileNav.classList.toggle('open');
+    navBurger.classList.toggle('open', isOpen);
+    navBurger.setAttribute('aria-expanded', String(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  navBurger.addEventListener('click', toggleMobileNav);
+  mobileNav.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+
+  /* ------------------------------------------------------------------
+     5. SMOOTH SCROLL + ACTIVE NAV HIGHLIGHTING
+  ------------------------------------------------------------------ */
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const offset = 76; // navbar height buffer
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  function highlightActiveNav(){
+    const scrollPos = window.scrollY + 140;
+    let currentId = sections[0] ? sections[0].id : '';
+
+    sections.forEach(section => {
+      if (scrollPos >= section.offsetTop) {
+        currentId = section.id;
+      }
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const isActive = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', isActive);
+    });
+  }
+  highlightActiveNav();
+  window.addEventListener('scroll', highlightActiveNav, { passive: true });
+
+
+  /* ------------------------------------------------------------------
+     6. SCROLL PROGRESS BAR
+  ------------------------------------------------------------------ */
+  const scrollProgress = document.getElementById('scrollProgress');
+  function updateScrollProgress(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    scrollProgress.style.width = `${pct}%`;
+    scrollProgress.setAttribute('aria-valuenow', Math.round(pct));
+  }
+  updateScrollProgress();
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+
+  /* ------------------------------------------------------------------
+     7. SCROLL-TO-TOP BUTTON
+  ------------------------------------------------------------------ */
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  function updateScrollTopBtn(){
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+  }
+  updateScrollTopBtn();
+  window.addEventListener('scroll', updateScrollTopBtn, { passive: true });
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+
+  /* ------------------------------------------------------------------
+     8. SCROLL REVEAL ANIMATIONS (IntersectionObserver)
+  ------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // slight stagger for elements revealed together
+        setTimeout(() => entry.target.classList.add('in-view'), i * 60);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+
+  /* ------------------------------------------------------------------
+     9. ANIMATED COUNTERS (trigger once when About section is visible)
+  ------------------------------------------------------------------ */
+  const counterEls = document.querySelectorAll('.counter-num');
+
+  function animateCounter(el){
+    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1800; // ms
+    const startTime = performance.now();
+
+    function tick(now){
+      const progress = Math.min((now - startTime) / duration, 1);
+      // ease-out cubic for a natural deceleration
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(eased * target);
+      el.textContent = value.toLocaleString() + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = target.toLocaleString() + suffix;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counterEls.forEach(el => counterObserver.observe(el));
+
+
+  /* ------------------------------------------------------------------
+     10. MENU TABS FILTERING
+  ------------------------------------------------------------------ */
+  const menuTabs = document.querySelectorAll('.menu-tab');
+  const menuCards = document.querySelectorAll('.menu-card');
+
+  function filterMenu(category){
+    menuCards.forEach(card => {
+      const match = card.getAttribute('data-category') === category;
+      card.classList.toggle('show', match);
+    });
+  }
+  // Initial state: show "juice" (matches the default active tab)
+  filterMenu('juice');
+
+  menuTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      menuTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      filterMenu(tab.getAttribute('data-category'));
+    });
+  });
+
+
+  /* ------------------------------------------------------------------
+     11. TOAST NOTIFICATIONS
+  ------------------------------------------------------------------ */
+  const toastContainer = document.getElementById('toastContainer');
+
+  function showToast(message){
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<span class="toast-icon">✓</span><span>${message}</span>`;
+    toastContainer.appendChild(toast);
+
+    // Remove from DOM after the CSS animation finishes (fade in + hold + fade out)
+    setTimeout(() => toast.remove(), 3300);
+  }
+
+
+  /* ------------------------------------------------------------------
+     12. COPY TO CLIPBOARD — Address & Phone
+  ------------------------------------------------------------------ */
+  async function copyText(text){
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      // Fallback for older browsers / restricted contexts
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return true;
+      } catch (fallbackErr) {
+        console.error('Copy failed:', fallbackErr);
+        return false;
+      }
+    }
+  }
+
+  const copyAddressBtn = document.getElementById('copyAddressBtn');
+  const addressText = document.getElementById('addressText');
+  copyAddressBtn.addEventListener('click', async () => {
+    const success = await copyText(addressText.textContent.trim());
+    showToast(success ? 'Address copied!' : 'Could not copy — please copy manually.');
+  });
+
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  const phoneText = document.getElementById('phoneText');
+  copyPhoneBtn.addEventListener('click', async () => {
+    const success = await copyText(phoneText.textContent.trim());
+    showToast(success ? 'Phone number copied!' : 'Could not copy — please copy manually.');
+  });
+
+
+  /* ------------------------------------------------------------------
+     13. RIPPLE BUTTON EFFECT
+  ------------------------------------------------------------------ */
+  document.querySelectorAll('.ripple').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      const rect = this.getBoundingClientRect();
+      const circle = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      circle.className = 'ripple-circle';
+      circle.style.width = circle.style.height = `${size}px`;
+      circle.style.left = `${e.clientX - rect.left - size / 2}px`;
+      circle.style.top = `${e.clientY - rect.top - size / 2}px`;
+      this.appendChild(circle);
+      setTimeout(() => circle.remove(), 650);
+    });
+  });
+
+
+  /* ------------------------------------------------------------------
+     14. REVIEWS CAROUSEL (auto-sliding, with dots + swipe)
+  ------------------------------------------------------------------ */
+  const reviewsTrack = document.getElementById('reviewsTrack');
+  const reviewsDotsContainer = document.getElementById('reviewsDots');
+  const reviewCards = reviewsTrack ? reviewsTrack.querySelectorAll('.review-card') : [];
+  let currentReview = 0;
+  let reviewInterval;
+
+  if (reviewCards.length) {
+    // Build dots
+    reviewCards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot-btn' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Show review ${i + 1}`);
+      dot.addEventListener('click', () => {
+        goToReview(i);
+        resetReviewInterval();
+      });
+      reviewsDotsContainer.appendChild(dot);
+    });
+
+    function goToReview(index){
+      currentReview = (index + reviewCards.length) % reviewCards.length;
+      reviewsTrack.style.transform = `translateX(-${currentReview * 100}%)`;
+      reviewsDotsContainer.querySelectorAll('.dot-btn').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentReview);
+      });
+    }
+
+    function nextReview(){ goToReview(currentReview + 1); }
+
+    function resetReviewInterval(){
+      clearInterval(reviewInterval);
+      reviewInterval = setInterval(nextReview, 4500);
+    }
+    resetReviewInterval();
+
+    // Pause on hover for readability
+    const carousel = document.getElementById('reviewsCarousel');
+    carousel.addEventListener('mouseenter', () => clearInterval(reviewInterval));
+    carousel.addEventListener('mouseleave', resetReviewInterval);
+
+    // Basic swipe support for touch devices
+    let touchStartX = 0;
+    reviewsTrack.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    reviewsTrack.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        diff > 0 ? nextReview() : goToReview(currentReview - 1);
+        resetReviewInterval();
+      }
+    }, { passive: true });
+  }
+
+
+  /* ------------------------------------------------------------------
+     15. CONTACT FORM — simulated submission with validation & feedback
+  ------------------------------------------------------------------ */
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('cf-name');
+    const phoneInput = document.getElementById('cf-phone');
+    const messageInput = document.getElementById('cf-message');
+
+    if (!nameInput.value.trim() || !phoneInput.value.trim() || !messageInput.value.trim()) {
+      showToast('Please fill in all fields.');
+      return;
+    }
+
+    // Simulate a network request with a loading state on the button
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+      showToast('Message sent — thank you!');
+      contactForm.reset();
+    }, 1400);
+  });
+
+
+  /* ------------------------------------------------------------------
+     16. SUBTLE PARALLAX ON HERO FLOATERS (mouse move, desktop only)
+  ------------------------------------------------------------------ */
+  const hero = document.querySelector('.hero');
+  const floaters = document.querySelectorAll('.floater');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero && floaters.length && !prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('mousemove', (e) => {
+      const { innerWidth, innerHeight } = window;
+      const xRatio = (e.clientX / innerWidth) - 0.5;
+      const yRatio = (e.clientY / innerHeight) - 0.5;
+
+      floaters.forEach((floater, i) => {
+        const depth = (i % 4) + 1; // vary movement depth per element
+        const moveX = xRatio * depth * 10;
+        const moveY = yRatio * depth * 10;
+        floater.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    });
+    hero.addEventListener('mouseleave', () => {
+      floaters.forEach(floater => { floater.style.transform = ''; });
+    });
+  }
+
+
+  /* ------------------------------------------------------------------
+     17. FOOTER — current year
+  ------------------------------------------------------------------ */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+});
+
+</script>
+</body>
+</html>
